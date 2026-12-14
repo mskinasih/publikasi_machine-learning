@@ -1,0 +1,432 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import {
+  ArrowRight,
+  BookOpen,
+  Cpu,
+  Download,
+  FileText,
+  FlaskConical,
+  HelpCircle,
+  Layers,
+  PlayCircle,
+  SlidersHorizontal,
+} from 'lucide-react';
+
+const allModules = (await getCollection('modul')).sort((a, b) => a.data.order - b.data.order);
+const firstModuleSlug = allModules[0]?.id ?? '01-apa-itu-machine-learning';
+
+const teamMembers = [
+  { name: 'Fachrian Rizkyansyah P.', initials: 'FR', nim: '26523183' },
+  { name: 'Junio El Rhavie', initials: 'JE', nim: '26523060' },
+  { name: 'Kharina Khazaina R.', initials: 'KK', nim: '26523088' },
+  { name: 'Muhammad Aldo F.', initials: 'MA', nim: '26523104' },
+  { name: 'Mutiara Sekar K.', initials: 'MS', nim: '26523092' },
+];
+
+const labs = [
+  {
+    step: 1,
+    badge: 'Lab 01',
+    title: 'Pra-pemrosesan Data',
+    subtitle: 'Z-Score & HOG/HSV',
+    description:
+      'Visualisasikan standardisasi fitur Z-Score dan ekstraksi deskriptor gradien HOG serta ruang warna HSV secara interaktif.',
+    icon: 'layers',
+  },
+  {
+    step: 2,
+    badge: 'Lab 02',
+    title: 'Pelatihan Model',
+    subtitle: 'Parameter & SVM',
+    description:
+      'Sesuaikan hiperparameter kernel dan margin C pada Support Vector Machine serta amati batas keputusan secara langsung.',
+    icon: 'sliders',
+  },
+  {
+    step: 3,
+    badge: 'Lab 03',
+    title: 'Inferensi & Stabilisasi',
+    subtitle: 'Threshold 0.55 & Debouncing',
+    description:
+      'Simulasikan ambang kepercayaan 0.55 dan teknik temporal debouncing untuk mencegah kedipan prediksi pada video real-time.',
+    icon: 'flask',
+  },
+];
+---
+
+<BaseLayout
+  title="ML Research Hub UII — Publikasi Ilmiah & Pembelajaran Interaktif"
+  description="Portal publikasi riset Machine Learning dan pembelajaran interaktif Program Studi Informatika, Universitas Islam Indonesia."
+  activePath="/"
+>
+  <!-- 2. Hero Section -->
+  <section class="bg-dot-grid border-b border-[#E2E8F0] dark:border-slate-800">
+    <div class="mx-auto max-w-[1200px] px-4 py-20 sm:px-8 sm:py-24">
+      <div class="flex max-w-[768px] flex-col items-start gap-6">
+        <!-- Status - Small badge -->
+        <div class="inline-flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-[#EEF2FF] px-3 py-1 dark:border-indigo-800/70 dark:bg-indigo-950/70">
+          <span class="h-2 w-2 rounded-full bg-[#10B981]"></span>
+          <span class="text-xs font-medium tracking-[0.25px] text-[#312E81] dark:text-indigo-200">
+            Publikasi Ilmiah &amp; Pembelajaran Interaktif
+          </span>
+        </div>
+
+        <!-- Heading 1 - Bold Headline -->
+        <h1 class="font-heading text-4xl font-extrabold tracking-[-1px] text-[#0F172A] sm:text-5xl sm:leading-[56px] dark:text-white">
+          Memahami Machine Learning dari Teori hingga Edge Computer Vision
+        </h1>
+
+        <!-- Short subtitle -->
+        <p class="max-w-[697px] text-[17px] leading-[28px] text-[#475569] dark:text-slate-300">
+          Platform pembelajaran terstruktur dan dokumentasi riset Program Studi Informatika,
+          Universitas Islam Indonesia—menggabungkan modul konseptual, formulasi matematis,
+          dan laboratorium simulasi pipeline secara langsung.
+        </p>
+
+        <!-- Two CTA buttons -->
+        <div class="flex flex-wrap items-center gap-4 pt-2">
+          <a
+            href={`/modul/${firstModuleSlug}`}
+            class="inline-flex items-center justify-center gap-2 rounded-lg bg-[#4F46E5] px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700"
+          >
+            <span>Mulai Belajar (Modul 01)</span>
+            <ArrowRight className="h-[18px] w-[18px]" />
+          </a>
+          <a
+            href="/jurnal"
+            class="inline-flex items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-5 py-3 text-sm font-semibold text-[#0F172A] transition hover:border-indigo-300 hover:text-[#4F46E5] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-indigo-500 dark:hover:text-indigo-400"
+          >
+            <FileText className="h-[18px] w-[18px]" />
+            <span>Baca Jurnal Utama</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Featured Main Journal Section ("Jurnal Utama") -->
+  <section class="mx-auto max-w-[1200px] px-4 py-16 sm:px-8 sm:py-20">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <h2 class="font-heading text-2xl font-bold tracking-[-0.5px] text-[#0F172A] sm:text-[32px] sm:leading-[40px] dark:text-white">
+          Jurnal Utama
+        </h2>
+      </div>
+      <span class="font-mono text-xs font-medium text-[#475569] dark:text-slate-400">
+        Informatika • FTI UII
+      </span>
+    </div>
+
+    <article class="mt-6 rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs sm:p-8 dark:border-slate-800 dark:bg-slate-900">
+      <div class="grid grid-cols-1 items-center gap-8 lg:grid-cols-[425px_1fr]">
+        <!-- Left: Minimalist document preview thumbnail / abstract snippet -->
+        <div class="flex flex-col gap-4 rounded-xl border border-[#E2E8F0] bg-[#F1F5F9] p-5 dark:border-slate-800 dark:bg-slate-950/70">
+          <div class="flex items-center justify-between border-b border-[#E2E8F0] pb-3 dark:border-slate-800">
+            <span class="font-mono text-xs font-medium text-[#475569] dark:text-slate-400">
+              PIPELINE ARSITEKTUR
+            </span>
+            <span class="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-[#047857] dark:text-emerald-400">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#10B981]"></span>
+              On-Device
+            </span>
+          </div>
+
+          <!-- Minimalist Architecture Flow Schematic -->
+          <div class="grid grid-cols-3 gap-2 py-1">
+            <div class="flex flex-col items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white p-2.5 text-center dark:border-slate-800 dark:bg-slate-900">
+              <Layers className="h-[18px] w-[18px] text-[#4F46E5] dark:text-indigo-400" />
+              <span class="font-mono text-xs font-medium text-[#0F172A] dark:text-slate-200">
+                MediaPipe
+              </span>
+            </div>
+            <div class="flex flex-col items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white p-2.5 text-center dark:border-slate-800 dark:bg-slate-900">
+              <Cpu className="h-[18px] w-[18px] text-[#4F46E5] dark:text-indigo-400" />
+              <span class="font-mono text-xs font-medium text-[#0F172A] dark:text-slate-200">
+                SVM RBF
+              </span>
+            </div>
+            <div class="flex flex-col items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white p-2.5 text-center dark:border-slate-800 dark:bg-slate-900">
+              <FlaskConical className="h-[18px] w-[18px] text-[#047857] dark:text-emerald-400" />
+              <span class="font-mono text-xs font-medium text-[#0F172A] dark:text-slate-200">
+                15 FPS
+              </span>
+            </div>
+          </div>
+
+          <!-- Abstract Snippet -->
+          <div class="rounded-lg border border-[#E2E8F0] bg-white p-3.5 dark:border-slate-800 dark:bg-slate-900">
+            <p class="font-mono text-xs font-semibold leading-5 text-[#0F172A] dark:text-slate-200">
+              Abstrak: Mengkaji landasan matematis ML, membedah arsitektur Teachable Machine Python
+              (v0.1.0), serta menyajikan validasi empiris lintas-sesi untuk klasifikasi visual
+              waktu nyata berbasis ekstraktor fitur hibrida dan SVM berkernal RBF.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right: Paper title, key metric badges in monospace, and action buttons -->
+        <div class="flex flex-col items-start gap-4">
+          <div class="space-y-2">
+            <p class="text-xs font-medium uppercase tracking-[0.6px] text-[#4F46E5] dark:text-indigo-400">
+              EDGE COMPUTER VISION • STUDI KASUS UTAMA
+            </p>
+            <h3 class="font-heading text-2xl font-bold leading-tight tracking-[-0.5px] text-[#0F172A] sm:text-[28px] sm:leading-[36px] dark:text-white">
+              Evaluasi Arsitektur Hibrida dan Validasi Empiris Sistem Teachable Machine Python untuk Klasifikasi Visual Waktu Nyata
+            </h3>
+          </div>
+
+          <p class="max-w-[615px] text-[15px] leading-6 text-[#475569] dark:text-slate-300">
+            Pengujian empiris berbasis sesi pada Intel Core i5-13420H membuktikan pelatihan
+            selesai dalam 29,48–165,20 ms (14,98–15,13 FPS) untuk mode benda (HOG/HSV), gestur
+            tangan (MediaPipe 63D), dan ekspresi wajah (52D), sekaligus mengungkap tantangan
+            generalisasi lintas-sesi.
+          </p>
+
+          <!-- Key Metric Badges in Monospace -->
+          <div class="flex flex-wrap items-center gap-2 pt-1">
+            <span class="inline-flex items-center gap-1.5 rounded-md bg-[#D1FAE5] px-3 py-1 font-mono text-xs font-medium text-[#065F46] dark:bg-emerald-950/70 dark:text-emerald-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-[#10B981]"></span>
+              CPU 29,48–165,20 ms
+            </span>
+            <span class="inline-flex items-center rounded-md bg-[#EEF2FF] px-3 py-1 font-mono text-xs font-medium text-[#312E81] dark:bg-indigo-950/70 dark:text-indigo-300">
+              MediaPipe + SVM RBF
+            </span>
+            <span class="inline-flex items-center rounded-md border border-[#E2E8F0] bg-[#F1F5F9] px-3 py-1 font-mono text-xs font-medium text-[#0F172A] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+              14,98–15,13 FPS
+            </span>
+          </div>
+
+          <!-- Footer Action Buttons -->
+          <div class="flex flex-wrap items-center gap-4 pt-3">
+            <a
+              href="/jurnal"
+              class="inline-flex items-center justify-center gap-2 rounded-lg bg-[#4F46E5] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
+            >
+              <FileText className="h-[18px] w-[18px]" />
+              <span>Baca Jurnal</span>
+            </a>
+            <a
+              href="/jurnal.pdf"
+              download="Jurnal-Klasifikasi-Gestur-Edge-UII.pdf"
+              class="inline-flex items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-5 py-2.5 text-sm font-semibold text-[#0F172A] transition hover:border-indigo-300 hover:text-[#4F46E5] dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:border-indigo-500"
+            >
+              <Download className="h-[18px] w-[18px]" />
+              <span>Unduh PDF</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- 4. Learning Path Section ("7 Modul Pembelajaran") -->
+  <section id="modul" class="scroll-mt-20 border-t border-[#E2E8F0] dark:border-slate-800">
+    <div class="mx-auto max-w-[1200px] px-4 py-16 sm:px-8 sm:py-20">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-[672px]">
+          <span class="font-mono text-xs font-medium uppercase tracking-[0.6px] text-[#4F46E5] dark:text-indigo-400">
+            Alur Pembelajaran
+          </span>
+          <h2 class="mt-1.5 font-heading text-2xl font-bold tracking-[-0.5px] text-[#0F172A] sm:text-[32px] sm:leading-[40px] dark:text-white">
+            6 Modul Pembelajaran
+          </h2>
+          <p class="mt-2 text-[15px] leading-6 text-[#475569] dark:text-slate-300">
+            Pelajari konsep Machine Learning secara bertahap melalui artikel interaktif, video
+            penjelasan, dan kuis evaluasi di setiap akhir modul.
+          </p>
+        </div>
+
+        <div class="inline-flex w-fit items-center rounded-lg border border-[#E2E8F0] bg-white px-3 py-1.5 font-mono text-xs font-medium text-[#475569] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+          <span id="modul-progress-summary">0/6 Modul Selesai</span>
+        </div>
+      </div>
+
+      <!-- Numbered Grid (01 to 06) -->
+      <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {
+          allModules.map((mod) => {
+            const numStr = String(mod.data.order).padStart(2, '0');
+
+            return (
+              <a
+                href={`/modul/${mod.id}`}
+                data-module-card={mod.id}
+                class="group flex flex-col justify-between gap-4 rounded-xl border border-[#E2E8F0] bg-white p-5 transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-900 dark:hover:border-indigo-600"
+              >
+                <div class="space-y-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span
+                      data-module-num={mod.id}
+                      class="inline-flex items-center rounded-md bg-[#F1F5F9] px-2.5 py-0.5 font-mono text-xs font-medium text-[#475569] dark:bg-slate-800 dark:text-slate-300"
+                    >
+                      {numStr}
+                    </span>
+                    <span
+                      data-completion-badge={mod.id}
+                      class="hidden font-mono text-xs font-medium text-[#047857] dark:text-emerald-400"
+                    >
+                      Selesai
+                    </span>
+                  </div>
+
+                  <h3 class="font-heading text-lg font-semibold tracking-[-0.15px] text-[#0F172A] group-hover:text-[#4F46E5] dark:text-white dark:group-hover:text-indigo-400">
+                    {numStr}. {mod.data.title}
+                  </h3>
+                </div>
+
+                <div class="space-y-2 border-t border-[#E2E8F0] pt-3 dark:border-slate-800">
+                  <div class="flex items-center gap-2 text-[13px] text-[#475569] dark:text-slate-400">
+                    <BookOpen className="h-[15px] w-[15px]" />
+                    <span>Artikel</span>
+                    <span>•</span>
+                    <PlayCircle className="h-[15px] w-[15px]" />
+                    <span>Video</span>
+                    <span>•</span>
+                    <HelpCircle className="h-[15px] w-[15px]" />
+                    <span>Kuis</span>
+                  </div>
+
+                  <div class="h-1.5 w-full overflow-hidden rounded-full bg-[#F1F5F9] dark:bg-slate-800">
+                    <div
+                      data-progress-bar={mod.id}
+                      class="h-full w-0 rounded-full bg-[#10B981] transition-all duration-300"
+                    ></div>
+                  </div>
+                </div>
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Interactive Lab Preview Section ("Interactive Lab") -->
+  <section class="bg-dot-grid border-y border-[#E2E8F0] bg-[#F1F5F9] dark:border-slate-800 dark:bg-slate-900/70">
+    <div class="mx-auto max-w-[1200px] px-4 py-16 sm:px-8 sm:py-20">
+      <div class="max-w-[672px]">
+        <div class="inline-flex items-center gap-1.5">
+          <span class="h-2 w-2 rounded-full bg-[#10B981]"></span>
+          <span class="font-mono text-xs font-medium uppercase tracking-[0.6px] text-[#047857] dark:text-emerald-400">
+            Simulasi Interaktif
+          </span>
+        </div>
+        <h2 class="mt-1.5 font-heading text-2xl font-bold tracking-[-0.5px] text-[#0F172A] sm:text-[32px] sm:leading-[40px] dark:text-white">
+          Interactive Lab
+        </h2>
+        <p class="mt-2 text-[15px] leading-6 text-[#475569] dark:text-slate-300">
+          Susun blok logika pipeline Machine Learning secara bertahap dan uji validitas alurnya.
+        </p>
+      </div>
+
+      <!-- 3 Side-by-side sequential cards -->
+      <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+        {
+          labs.map((lab) => (
+            <a
+              href={`/lab?step=${lab.step}`}
+              class="group flex flex-col justify-between gap-6 rounded-xl border border-[#E2E8F0] bg-white p-6 transition hover:-translate-y-0.5 hover:border-indigo-300 hover:shadow-sm dark:border-slate-800 dark:bg-slate-950 dark:hover:border-indigo-600"
+            >
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <div class="flex h-10 w-10 items-center justify-center rounded-lg bg-[#D1FAE5] text-[#065F46] dark:bg-emerald-950/70 dark:text-emerald-400">
+                    {lab.icon === 'layers' && <Layers className="h-5 w-5" />}
+                    {lab.icon === 'sliders' && <SlidersHorizontal className="h-5 w-5" />}
+                    {lab.icon === 'flask' && <FlaskConical className="h-5 w-5" />}
+                  </div>
+                  <span class="font-mono text-xs font-medium text-[#475569] dark:text-slate-400">
+                    {lab.badge}
+                  </span>
+                </div>
+
+                <div class="space-y-1">
+                  <h3 class="font-heading text-lg font-semibold tracking-[-0.15px] text-[#0F172A] group-hover:text-[#4F46E5] dark:text-white dark:group-hover:text-indigo-400">
+                    {lab.title}
+                  </h3>
+                  <p class="font-mono text-xs font-medium text-[#047857] dark:text-emerald-400">
+                    {lab.subtitle}
+                  </p>
+                </div>
+
+                <p class="text-[15px] leading-6 text-[#475569] dark:text-slate-300">
+                  {lab.description}
+                </p>
+              </div>
+
+              <div class="border-t border-[#E2E8F0] pt-4 dark:border-slate-800">
+                <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#4F46E5] dark:text-indigo-400">
+                  <span>Coba Lab</span>
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                </span>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Team Profile Section ("Tim Penulis") -->
+  <section id="profil" class="mx-auto max-w-[1200px] scroll-mt-20 px-4 pt-16 sm:px-8 sm:pt-20">
+    <div class="mx-auto max-w-[672px] text-center">
+      <h2 class="font-heading text-2xl font-bold tracking-[-0.5px] text-[#0F172A] sm:text-[32px] sm:leading-[40px] dark:text-white">
+        Tim Penulis
+      </h2>
+      <p class="mt-2 text-[15px] leading-6 text-[#475569] dark:text-slate-300">
+        Program Studi Informatika, Fakultas Teknologi Industri, Universitas Islam Indonesia
+      </p>
+    </div>
+
+    <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+      {
+        teamMembers.map((member) => (
+          <div class="flex flex-col items-center gap-4 rounded-xl border border-[#E2E8F0] bg-white p-5 text-center dark:border-slate-800 dark:bg-slate-900">
+            <div class="flex h-16 w-16 items-center justify-center rounded-full border border-[#E2E8F0] bg-[#EEF2FF] font-heading text-lg font-semibold tracking-[-0.15px] text-[#312E81] dark:border-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-200">
+              {member.initials}
+            </div>
+            <div class="space-y-1">
+              <h3 class="font-heading text-[15px] font-semibold leading-6 text-[#0F172A] dark:text-white">
+                {member.name}
+              </h3>
+              <p class="font-mono text-xs font-medium text-[#475569] dark:text-slate-400">
+                {member.nim}
+              </p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      try {
+        const raw = localStorage.getItem('mlhub_completed_modules');
+        const completed = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(completed)) return;
+
+        const summaryEl = document.getElementById('modul-progress-summary');
+        if (summaryEl) {
+          summaryEl.textContent = completed.length + '/6 Modul Selesai';
+        }
+
+        completed.forEach((slug) => {
+          const badge = document.querySelector(`[data-completion-badge="${slug}"]`);
+          if (badge) {
+            badge.classList.remove('hidden');
+          }
+          const bar = document.querySelector(`[data-progress-bar="${slug}"]`);
+          if (bar) {
+            bar.style.width = '100%';
+          }
+          const numBadge = document.querySelector(`[data-module-num="${slug}"]`);
+          if (numBadge) {
+            numBadge.classList.remove('bg-[#F1F5F9]', 'text-[#475569]');
+            numBadge.classList.add('bg-[#EEF2FF]', 'text-[#312E81]');
+          }
+        });
+      } catch (_) {}
+    })();
+  </script>
+</BaseLayout>

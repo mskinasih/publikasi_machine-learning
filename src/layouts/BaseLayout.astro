@@ -1,0 +1,102 @@
+---
+import '@/styles/global.css';
+import 'katex/dist/katex.min.css';
+import ThemeToggle from '@/components/ThemeToggle';
+
+interface Props {
+  title?: string;
+  description?: string;
+  activePath?: string;
+}
+
+const {
+  title = 'ML Research Hub UII',
+  description = 'Publikasi Ilmiah & Pembelajaran Interaktif Machine Learning — Program Studi Informatika, Universitas Islam Indonesia.',
+  activePath = '/',
+} = Astro.props;
+
+const navLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'Jurnal', href: '/jurnal' },
+  { label: 'Interactive Lab', href: '/lab' },
+];
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      (function () {
+        try {
+          const theme = localStorage.getItem('theme');
+          if (
+            theme === 'dark' ||
+            (!theme && window.matchMedia('(prefers-color-scheme: dark)').matches)
+          ) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0F172A] antialiased transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
+    <!-- Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/90">
+      <div class="mx-auto flex h-16 max-w-[1200px] items-center justify-center px-4 sm:px-8">
+        <nav aria-label="Navigasi utama" class="flex items-center gap-6 sm:gap-8">
+          {
+            navLinks.map((item) => {
+              const isActive =
+                item.href === activePath ||
+                (item.href !== '/' && activePath.startsWith(item.href));
+              return (
+                <a
+                  href={item.href}
+                  class:list={[
+                    'text-sm font-semibold transition-colors',
+                    isActive
+                      ? 'text-[#4F46E5] dark:text-indigo-400'
+                      : 'text-[#475569] hover:text-[#0F172A] dark:text-slate-300 dark:hover:text-white',
+                  ]}
+                >
+                  {item.label}
+                </a>
+              );
+            })
+          }
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1 pb-20">
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-[#E2E8F0] bg-white dark:border-slate-800 dark:bg-slate-950">
+      <div class="mx-auto flex max-w-[1200px] items-center justify-center px-4 py-8 text-center sm:px-8">
+        <p class="text-sm font-medium text-[#475569] dark:text-slate-400">
+          Publikasi Machine Learning — Mata Kuliah Fundamental Informatika
+        </p>
+      </div>
+    </footer>
+
+    <!-- Floating Dark/Light Mode Toggle (Bottom-Right) -->
+    <div class="fixed right-6 bottom-6 z-50">
+      <ThemeToggle client:load />
+    </div>
+  </body>
+</html>
+

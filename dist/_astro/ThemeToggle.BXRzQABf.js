@@ -1,0 +1,11 @@
+import{c as n,j as t}from"./createLucideIcon.1TLBss0v.js";import{r}from"./index.DLkBFFtG.js";/**
+ * @license lucide-react v0.475.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const m=[["path",{d:"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z",key:"a7tn18"}]],h=n("Moon",m);/**
+ * @license lucide-react v0.475.0 - ISC
+ *
+ * This source code is licensed under the ISC license.
+ * See the LICENSE file in the root directory of this source tree.
+ */const k=[["circle",{cx:"12",cy:"12",r:"4",key:"4exip2"}],["path",{d:"M12 2v2",key:"tus03m"}],["path",{d:"M12 20v2",key:"1lh1kg"}],["path",{d:"m4.93 4.93 1.41 1.41",key:"149t6j"}],["path",{d:"m17.66 17.66 1.41 1.41",key:"ptbguv"}],["path",{d:"M2 12h2",key:"1t8f8n"}],["path",{d:"M20 12h2",key:"1q8mjw"}],["path",{d:"m6.34 17.66-1.41 1.41",key:"1m8zz5"}],["path",{d:"m19.07 4.93-1.41 1.41",key:"1shlcs"}]],d=n("Sun",k);function p(){const[a,o]=r.useState(!1),[l,c]=r.useState(!1);r.useEffect(()=>{c(!0);const e=localStorage.getItem("theme"),s=e==="dark"||!e&&window.matchMedia("(prefers-color-scheme: dark)").matches;o(s),document.documentElement.classList.toggle("dark",s)},[]);const i=()=>{const e=!a;o(e),document.documentElement.classList.toggle("dark",e),localStorage.setItem("theme",e?"dark":"light")};return l?t.jsx("button",{type:"button",onClick:i,"aria-label":a?"Aktifkan mode terang":"Aktifkan mode gelap",title:a?"Mode Terang":"Mode Gelap",className:"inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E2E8F0] bg-white/90 text-slate-700 shadow-lg backdrop-blur-md transition hover:scale-105 hover:border-indigo-300 hover:text-[#4F46E5] dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-200 dark:hover:border-indigo-500 dark:hover:text-indigo-400",children:a?t.jsx(d,{className:"h-5 w-5"}):t.jsx(h,{className:"h-5 w-5"})}):t.jsx("button",{type:"button","aria-label":"Ubah tema tampilan",className:"inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E2E8F0] bg-white/90 text-slate-600 shadow-lg backdrop-blur-md dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-300",children:t.jsx(d,{className:"h-5 w-5"})})}export{p as default};
