@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import CameraPipelineDemo from '@/components/CameraPipelineDemo';
 import {
   AlertTriangle,
   ArrowDown,
@@ -158,7 +159,6 @@ const LAB_STEPS: LabStepConfig[] = [
 
 function shuffleBlocks(blocks: LabBlock[]): LabBlock[] {
   const copy = [...blocks];
-  // Deterministic-friendly Fisher-Yates shuffle that avoids already-sorted order
   for (let i = copy.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [copy[i], copy[j]] = [copy[j], copy[i]];
@@ -188,7 +188,6 @@ export default function InteractiveLab() {
 
   const currentConfig = LAB_STEPS.find((s) => s.step === activeStep) ?? LAB_STEPS[0];
 
-  // Read ?step=1|2|3 on initial mount
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const stepParam = Number(params.get('step'));
@@ -197,7 +196,6 @@ export default function InteractiveLab() {
     }
   }, []);
 
-  // Initialize shuffled blocks and empty slots whenever activeStep changes
   useEffect(() => {
     const config = LAB_STEPS.find((s) => s.step === activeStep) ?? LAB_STEPS[0];
     setAvailableBlocks(shuffleBlocks(config.correctOrder));
@@ -218,7 +216,6 @@ export default function InteractiveLab() {
     setValidation(null);
   };
 
-  // Click-to-add from left panel into first empty slot
   const handleAddBlock = (block: LabBlock) => {
     const firstEmptyIdx = slots.findIndex((s) => s === null);
     if (firstEmptyIdx === -1) return;
@@ -230,7 +227,6 @@ export default function InteractiveLab() {
     setValidation(null);
   };
 
-  // Remove a block from a slot back to left panel
   const handleRemoveFromSlot = (slotIdx: number) => {
     const block = slots[slotIdx];
     if (!block) return;
@@ -241,7 +237,6 @@ export default function InteractiveLab() {
     setValidation(null);
   };
 
-  // Reorder slot up/down for mobile & keyboard friendliness
   const handleMoveSlot = (slotIdx: number, direction: -1 | 1) => {
     const targetIdx = slotIdx + direction;
     if (targetIdx < 0 || targetIdx >= slots.length) return;
@@ -251,7 +246,6 @@ export default function InteractiveLab() {
     setValidation(null);
   };
 
-  // Drag-and-drop handlers
   const handleDropOnSlot = (targetSlotIdx: number) => {
     if (draggedFromPool) {
       const existingInTarget = slots[targetSlotIdx];
@@ -347,9 +341,7 @@ export default function InteractiveLab() {
               }`}
             >
               <span className="font-heading text-sm font-bold">{s.tabLabel}</span>
-              {isDone && (
-                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#10B981]" />
-              )}
+              {isDone && <CheckCircle2 className="h-4 w-4 shrink-0 text-[#10B981]" />}
             </button>
           );
         })}
@@ -453,7 +445,8 @@ export default function InteractiveLab() {
 
             <div className="mt-4 flex flex-col items-center">
               {slots.map((slotBlock, idx) => {
-                const isError = validation && !validation.valid && validation.errorIndices.includes(idx);
+                const isError =
+                  validation && !validation.valid && validation.errorIndices.includes(idx);
                 const isValidSlot = validation && validation.valid;
 
                 return (
@@ -612,7 +605,9 @@ export default function InteractiveLab() {
           )}
         </div>
       </div>
+
+      {/* Live Webcam Sequential Demo (1 -> 2 -> 3) */}
+      <CameraPipelineDemo activeStep={activeStep} onSelectStep={switchStep} />
     </div>
   );
 }
-
