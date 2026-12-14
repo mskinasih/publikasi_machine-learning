@@ -2,7 +2,7 @@
 order: 4
 title: "Jenis dan Teknik Machine Learning"
 description: "Empat paradigma pembelajaran mesin (Supervised, Unsupervised, Semi-Supervised, Reinforcement), fitur HOG/HSV vs MediaPipe, dan strategi SVM One-vs-One."
-youtubeId: "f_uwKZIAeM0"
+youtubeId: "##"
 readTime: "8 menit baca"
 quiz:
   - question: "Paradigma pembelajaran mesin manakah yang melatih model menggunakan kombinasi sejumlah kecil data berlabel dan sejumlah besar data tanpa label?"

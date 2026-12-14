@@ -2,7 +2,7 @@
 order: 3
 title: "Perbedaan AI, ML, dan Deep Learning"
 description: "Relasi hierarkis lingkaran bersarang AI, ML, dan DL, perbandingan operasional, serta studi kasus arsitektur hibrida MediaPipe dan SVM."
-youtubeId: "qYNweeDHiyU"
+youtubeId: "##"
 readTime: "8 menit baca"
 quiz:
   - question: "Dalam representasi lingkaran bersarang (nested circles), bagaimana hubungan antara AI, Machine Learning, dan Deep Learning?"

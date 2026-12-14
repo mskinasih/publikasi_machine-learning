@@ -2,7 +2,7 @@
 order: 6
 title: "Keunggulan dan Tantangan ML"
 description: "Analisis keunggulan arsitektur hibrida (CPU 29–165 ms, on-device privacy) serta tantangan empiris: class collapse, kebocoran data temporal, batas FPS kamera, dan etika."
-youtubeId: "7eh4d6sabA0"
+youtubeId: "##"
 readTime: "8 menit baca"
 quiz:
   - question: "Dalam eksperimen dengan dimensi fitur $d = 4.612$ dan sampel latih $m = 100$ per kelas, mengapa akurasi validasi turun dari 78,43% menjadi 50,00% (class collapse) saat latar berubah?"

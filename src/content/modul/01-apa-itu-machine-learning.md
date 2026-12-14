@@ -2,7 +2,7 @@
 order: 1
 title: "Apa itu Machine Learning?"
 description: "Tinjauan historis Arthur Samuel (1959), kerangka formal Tom M. Mitchell (T-P-E), pergeseran paradigma Software 1.0 ke 2.0, hingga Empirical Risk Minimization."
-youtubeId: "ukzFI9rgwfU"
+youtubeId: "##"
 readTime: "8 menit baca"
 quiz:
   - question: "Pada contoh kasus Deteksi Surel Spam dalam kerangka Tom M. Mitchell (T-P-E), yang merupakan komponen Experience (E) adalah..."

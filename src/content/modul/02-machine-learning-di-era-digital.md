@@ -2,7 +2,7 @@
 order: 2
 title: "Machine Learning di Era Digital"
 description: "Ledakan big data, keterbatasan Software 1.0, demokratisasi ML dari peramban ke edge (Teachable Machine Python), hingga visi komputer waktu nyata."
-youtubeId: "GwIo3gDZCVQ"
+youtubeId: "##"
 readTime: "8 menit baca"
 quiz:
   - question: "Apa tiga kendala utama pendekatan Software 1.0 pada domain yang kaya persepsi seperti pengenalan objek?"

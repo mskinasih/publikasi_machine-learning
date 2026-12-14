@@ -66,22 +66,40 @@ const numStr = String(entry.data.order).padStart(2, '0');
 
         <!-- Section - Video Pembelajaran -->
         <section class="overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-xs dark:border-slate-800 dark:bg-slate-900">
-          <div class="aspect-video w-full bg-slate-900">
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${entry.data.youtubeId}`}
-              title={`Video pembelajaran: ${entry.data.title}`}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen
-              loading="lazy"
-              class="h-full w-full"
-            ></iframe>
-          </div>
+          {
+            entry.data.youtubeId && entry.data.youtubeId !== '##' ? (
+              <div class="aspect-video w-full bg-slate-900">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${entry.data.youtubeId}`}
+                  title={`Video pembelajaran: ${entry.data.title}`}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen
+                  loading="lazy"
+                  class="h-full w-full"
+                ></iframe>
+              </div>
+            ) : (
+              <div class="bg-dot-grid flex aspect-video w-full flex-col items-center justify-center gap-3 bg-[#F1F5F9] p-6 text-center dark:bg-slate-950/70">
+                <div class="flex h-14 w-14 items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-[#4F46E5] shadow-xs dark:border-slate-700 dark:bg-slate-900 dark:text-indigo-400">
+                  <PlayCircle className="h-7 w-7" />
+                </div>
+                <div class="space-y-1">
+                  <p class="font-heading text-sm font-bold text-[#0F172A] dark:text-white">
+                    Video Pembelajaran Belum Tersedia
+                  </p>
+                  <p class="max-w-sm text-xs text-[#475569] dark:text-slate-400">
+                    Tautan video untuk modul ini akan segera ditambahkan.
+                  </p>
+                </div>
+              </div>
+            )
+          }
           <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#E2E8F0] bg-white px-5 py-3 dark:border-slate-800 dark:bg-slate-900">
             <p class="text-[13px] text-[#475569] dark:text-slate-300">
               Video Pembelajaran — Modul {numStr}: {entry.data.title}
             </p>
             <span class="font-mono text-xs font-medium text-[#4F46E5] dark:text-indigo-400">
-              16:9 HD
+              {entry.data.youtubeId && entry.data.youtubeId !== '##' ? '16:9 HD' : 'Segera Hadir'}
             </span>
           </div>
         </section>

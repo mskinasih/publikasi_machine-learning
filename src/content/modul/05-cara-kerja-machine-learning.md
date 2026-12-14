@@ -2,7 +2,7 @@
 order: 5
 title: "Cara Kerja Machine Learning"
 description: "Alur end-to-end pipeline ML berbasis visi komputer: akuisisi, StandardScaler Z-Score, ekstraksi HOG/HSV & MediaPipe, SVM (C=4.0), Joblib, serta threshold 0,55 & debouncing."
-youtubeId: "i_LwzRVP7bg"
+youtubeId: "##"
 readTime: "9 menit baca"
 quiz:
   - question: "Apa tujuan utama penerapan StandardScaler (Standardisasi Skor-Z) pada tahap pra-pemrosesan data?"
