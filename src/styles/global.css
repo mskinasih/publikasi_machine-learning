@@ -38,3 +38,11 @@
   padding-bottom: 0.25rem;
 }
 
+/* Prevent wide markdown tables from causing horizontal page overflow on mobile */
+.prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+

@@ -18,11 +18,40 @@ const allModules = (await getCollection('modul')).sort((a, b) => a.data.order - 
 const firstModuleSlug = allModules[0]?.id ?? '01-apa-itu-machine-learning';
 
 const teamMembers = [
-  { name: 'Fachrian Rizkyansyah P.', initials: 'FR', nim: '26523183' },
-  { name: 'Junio El Rhavie', initials: 'JE', nim: '26523060' },
-  { name: 'Kharina Khazaina R.', initials: 'KK', nim: '26523088' },
-  { name: 'Muhammad Aldo F.', initials: 'MA', nim: '26523104' },
-  { name: 'Mutiara Sekar K.', initials: 'MS', nim: '26523092' },
+  {
+    name: 'Fachrian Rizkyansyah P.',
+    initials: 'FR',
+    nim: '26523183',
+    photo:
+      'https://res.cloudinary.com/dp2z6hf6t/image/upload/f_auto,q_auto,c_fill,g_face,w_256,h_256/v1798561320/ml-research-hub-uii/team/fachrian.jpg',
+  },
+  {
+    name: 'Junio El Rhavie',
+    initials: 'JE',
+    nim: '26523060',
+    photo:
+      'https://res.cloudinary.com/dp2z6hf6t/image/upload/f_auto,q_auto,c_fill,g_face,w_256,h_256/v1798561326/ml-research-hub-uii/team/junio.jpg',
+  },
+  {
+    name: 'Kharina Khazaina R.',
+    initials: 'KK',
+    nim: '26523088',
+    photo: null,
+  },
+  {
+    name: 'Muhammad Aldo F.',
+    initials: 'MA',
+    nim: '26523104',
+    photo:
+      'https://res.cloudinary.com/dp2z6hf6t/image/upload/f_auto,q_auto,c_fill,g_face,w_256,h_256/v1798561329/ml-research-hub-uii/team/edo.jpg',
+  },
+  {
+    name: 'Mutiara Sekar K.',
+    initials: 'MS',
+    nim: '26523092',
+    photo:
+      'https://res.cloudinary.com/dp2z6hf6t/image/upload/f_auto,q_auto,c_fill,g_face,w_256,h_256/v1798561332/ml-research-hub-uii/team/mutia.jpg',
+  },
 ];
 
 const labs = [
@@ -74,29 +103,29 @@ const labs = [
         </div>
 
         <!-- Heading 1 - Bold Headline -->
-        <h1 class="font-heading text-4xl font-extrabold tracking-[-1px] text-[#0F172A] sm:text-5xl sm:leading-[56px] dark:text-white">
+        <h1 class="font-heading text-3xl leading-tight font-extrabold tracking-[-1px] text-[#0F172A] sm:text-5xl sm:leading-[56px] dark:text-white">
           Memahami Machine Learning dari Teori hingga Edge Computer Vision
         </h1>
 
         <!-- Short subtitle -->
-        <p class="max-w-[697px] text-[17px] leading-[28px] text-[#475569] dark:text-slate-300">
+        <p class="max-w-[697px] text-base leading-relaxed text-[#475569] sm:text-[17px] sm:leading-[28px] dark:text-slate-300">
           Platform pembelajaran terstruktur dan dokumentasi riset Program Studi Informatika,
           Universitas Islam Indonesia—menggabungkan modul konseptual, formulasi matematis,
           dan laboratorium simulasi pipeline secara langsung.
         </p>
 
         <!-- Two CTA buttons -->
-        <div class="flex flex-wrap items-center gap-4 pt-2">
+        <div class="flex w-full flex-col gap-3 pt-2 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
           <a
             href={`/modul/${firstModuleSlug}`}
-            class="inline-flex items-center justify-center gap-2 rounded-lg bg-[#4F46E5] px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#4F46E5] px-5 py-3 text-sm font-semibold text-white transition hover:bg-indigo-700 sm:w-auto"
           >
             <span>Mulai Belajar (Modul 01)</span>
             <ArrowRight className="h-[18px] w-[18px]" />
           </a>
           <a
             href="/jurnal"
-            class="inline-flex items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-5 py-3 text-sm font-semibold text-[#0F172A] transition hover:border-indigo-300 hover:text-[#4F46E5] dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-indigo-500 dark:hover:text-indigo-400"
+            class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-[#E2E8F0] bg-white px-5 py-3 text-sm font-semibold text-[#0F172A] transition hover:border-indigo-300 hover:text-[#4F46E5] sm:w-auto dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-indigo-500 dark:hover:text-indigo-400"
           >
             <FileText className="h-[18px] w-[18px]" />
             <span>Baca Jurnal Utama</span>
@@ -378,15 +407,24 @@ const labs = [
       </p>
     </div>
 
-    <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+    <div class="mt-8 grid grid-cols-1 gap-4 xs:grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
       {
         teamMembers.map((member) => (
-          <div class="flex flex-col items-center gap-4 rounded-xl border border-[#E2E8F0] bg-white p-5 text-center dark:border-slate-800 dark:bg-slate-900">
-            <div class="flex h-16 w-16 items-center justify-center rounded-full border border-[#E2E8F0] bg-[#EEF2FF] font-heading text-lg font-semibold tracking-[-0.15px] text-[#312E81] dark:border-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-200">
-              {member.initials}
-            </div>
-            <div class="space-y-1">
-              <h3 class="font-heading text-[15px] font-semibold leading-6 text-[#0F172A] dark:text-white">
+          <div class="flex flex-col items-center gap-3 rounded-xl border border-[#E2E8F0] bg-white p-4 text-center sm:gap-4 sm:p-5 dark:border-slate-800 dark:bg-slate-900">
+            {member.photo ? (
+              <img
+                src={member.photo}
+                alt={`Foto ${member.name}`}
+                loading="lazy"
+                class="h-16 w-16 rounded-full border border-[#E2E8F0] object-cover dark:border-indigo-800"
+              />
+            ) : (
+              <div class="flex h-16 w-16 items-center justify-center rounded-full border border-[#E2E8F0] bg-[#EEF2FF] font-heading text-lg font-semibold tracking-[-0.15px] text-[#312E81] dark:border-indigo-800 dark:bg-indigo-950/70 dark:text-indigo-200">
+                {member.initials}
+              </div>
+            )}
+            <div class="min-w-0 space-y-1">
+              <h3 class="font-heading text-sm font-semibold leading-5 text-[#0F172A] sm:text-[15px] sm:leading-6 dark:text-white">
                 {member.name}
               </h3>
               <p class="font-mono text-xs font-medium text-[#475569] dark:text-slate-400">
