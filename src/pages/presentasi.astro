@@ -18,16 +18,16 @@ import {
 const pptConfig = {
   title: 'Slide Presentasi — Evaluasi Arsitektur Hibrida & Validasi Empiris Teachable Machine Python',
   subtitle: 'Ringkasan landasan matematis, arsitektur sistem, dan hasil validasi lintas-sesi.',
-  embedUrl: '##', // Contoh Google Slides embed: "https://docs.google.com/presentation/d/ID_SLIDE/embed?start=false&loop=false" atau "/presentasi.pdf"
-  downloadUrl: '/presentasi.pptx', // Letakkan file di public/presentasi.pptx atau ganti dengan tautan Google Slides / Canva
+  embedUrl: '/Slide.pdf',
+  downloadUrl: '/Slide.pdf',
 };
 
 const youtubeConfig = {
   title: 'Video Presentasi & Demonstrasi Sistem',
   description:
     'Penjelasan materi Machine Learning serta demonstrasi klasifikasi visual waktu nyata menggunakan perangkat edge.',
-  youtubeId: '##', // Contoh: "dQw4w9WgXcQ"
-  channelOrVideoUrl: 'https://www.youtube.com', // Ganti dengan URL video atau channel YouTube Anda
+  youtubeId: '9yuzDLkBvVk',
+  channelOrVideoUrl: 'https://youtu.be/9yuzDLkBvVk',
 };
 
 const githubRepos = [
@@ -107,11 +107,11 @@ const hasYoutube = youtubeConfig.youtubeId && youtubeConfig.youtubeId !== '##';
 
           <a
             href={pptConfig.downloadUrl}
-            download
+            download="Slide-Presentasi-ML-UII.pdf"
             class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#4F46E5] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-700"
           >
             <Download className="h-4 w-4" />
-            <span>Unduh PPT</span>
+            <span>Unduh Slide PDF</span>
           </a>
         </div>
 
